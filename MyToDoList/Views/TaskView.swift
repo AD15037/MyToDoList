@@ -10,6 +10,7 @@ import SwiftUI
 struct TaskView: View {
     
     @State private var isTapped = false
+    @State private var showFullTask = false
     var task: Task
     
     var body: some View {
@@ -41,8 +42,13 @@ struct TaskView: View {
                     .padding(.leading, 250)
             }
         }
-        .contextMenu {
+        .onLongPressGesture(minimumDuration: 0.7) {
+            showFullTask = true
+        }
+        .sheet(isPresented: $showFullTask) {
             Text("\(task.title)")
+                .font(.system(size: 30, weight: .semibold))
+                .presentationDetents([.medium])
         }
     }
 }
