@@ -26,7 +26,7 @@ struct TaskView: View {
                 }
                 
                 Text("\(task.title)")
-                    .frame(width: 600, height: 45)
+                    .frame(width: 120, height: 45, alignment: .leading)
                     .cornerRadius(8)
                     .font(.system(size: 20, weight: .semibold))
                     .padding(.trailing, 110)
