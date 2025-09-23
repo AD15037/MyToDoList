@@ -41,6 +41,9 @@ struct TaskView: View {
                     .padding(.leading, 250)
             }
         }
+        .contextMenu {
+            Text("\(task.title)")
+        }
     }
 }
 
