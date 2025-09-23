@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
     
     @State private var showAddTaskView = false
+    @State private var showFullTask = false
     @State private var tasks: [Task] = [
     Task(title: "Eat Vada Pav", type: .Optional, isCompleted: false),
     Task(title: "Go for a Walk", type: .Urgent, isCompleted: false),
@@ -40,6 +41,9 @@ struct HomeView: View {
                     } label: {
                         TaskView(task: task)
                             .foregroundStyle(Color.black)
+                    }
+                    .contextMenu {
+                        Text("\(task.title)")
                     }
                 }
             }
